@@ -12,6 +12,14 @@ Cloudflare 边缘状态唯一真源。这里只放账户/区域级声明，不�
 
 不在这里：Workers/Pages 业务代码、K8s 应用 Deployment/Service、应用 Secret。
 
+
+## DNS 默认策略
+
+- **K8s / Traefik 源站默认灰云**（`proxied=false`）：少一跳、保留真实客户端 IP、SSE/WebSocket 更稳、证书链路简单。
+- **橙云只用于**：Cloudflare Access/SSO、Pages/Workers、隐藏源站/抗 DDoS、根域/www 重定向占位。
+- 每条橙云记录必须在 `dns.tf` 注释原因；新增橙云需在 PR 说明。
+- `cognee.linkseek.net.cn` 是 Access 例外；如果延迟不可接受，可改灰云 + 应用自身登录，放弃 Access 外层。
+
 ## 密钥
 
 - `CF_PARENT_TOKEN`：org secret，只在 workflow 运行时读取。
