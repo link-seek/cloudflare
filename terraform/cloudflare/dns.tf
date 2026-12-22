@@ -9,11 +9,6 @@ resource "cloudflare_dns_record" "cognee_linkseek_net_cn_a" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "A"
@@ -29,11 +24,6 @@ resource "cloudflare_dns_record" "le_linkseek_net_cn_a" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -48,11 +38,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_0" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "A"
@@ -67,11 +52,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_1" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -87,11 +67,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_19" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -107,11 +82,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_20" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -126,11 +96,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_2" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "A"
@@ -145,11 +110,6 @@ resource "cloudflare_dns_record" "policy_linkseek_net_cn_aaaa" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -165,11 +125,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_3" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -185,11 +140,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_4" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -204,11 +154,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_5" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "CNAME"
@@ -224,11 +169,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_6" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -244,11 +184,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_7" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -263,11 +198,6 @@ resource "cloudflare_dns_record" "docker_linkseek_net_cn_cname" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -282,11 +212,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_8" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -301,11 +226,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_9" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -320,11 +240,6 @@ resource "cloudflare_dns_record" "ghcr_linkseek_net_cn_cname" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -339,11 +254,6 @@ resource "cloudflare_dns_record" "gh_linkseek_net_cn_cname" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -359,11 +269,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_13" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -379,11 +284,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_14" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -398,11 +298,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_15" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -418,11 +313,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_16" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -437,11 +327,6 @@ resource "cloudflare_dns_record" "pi_linkseek_net_cn_aaaa" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -456,11 +341,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_17" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -475,11 +355,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_18" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -495,11 +370,6 @@ resource "cloudflare_dns_record" "boss_test_xieyucheng_top_a" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 60
   type    = "A"
@@ -514,11 +384,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_0" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 300
   type    = "A"
@@ -534,11 +399,6 @@ resource "cloudflare_dns_record" "le_xieyucheng_top_a" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -553,11 +413,6 @@ resource "cloudflare_dns_record" "omnara_xieyucheng_top_a" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 300
   type    = "A"
@@ -572,11 +427,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_2" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -591,11 +441,6 @@ resource "cloudflare_dns_record" "ops_oc_xieyucheng_top_a" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 120
   type    = "A"
@@ -610,11 +455,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_3" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "A"
@@ -629,11 +469,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_4" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 300
   type    = "A"
@@ -648,11 +483,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_6" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "CNAME"
@@ -668,11 +498,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_7" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -688,11 +513,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_8" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -708,11 +528,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_9" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -728,11 +543,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_10" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -748,11 +558,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_11" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -768,11 +573,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_12" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -788,11 +588,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_14" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -808,11 +603,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_15" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "CNAME"
@@ -827,11 +617,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_16" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 600
   type    = "TXT"
@@ -846,11 +631,6 @@ resource "cloudflare_dns_record" "research_xieyucheng_top_aaaa" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -865,11 +645,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_17" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -884,11 +659,6 @@ resource "cloudflare_dns_record" "xieyucheng_top_18" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -903,11 +673,6 @@ resource "cloudflare_dns_record" "yingxin_net_cn_0" {
   priority                = null
   private_routing         = null
   proxied                 = false
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 300
   type    = "A"
@@ -922,11 +687,6 @@ resource "cloudflare_dns_record" "yingxin_net_cn_1" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
@@ -941,11 +701,6 @@ resource "cloudflare_dns_record" "yingxin_net_cn_2" {
   priority                = null
   private_routing         = null
   proxied                 = true
-  settings = {
-    flatten_cname = false
-    ipv4_only     = false
-    ipv6_only     = false
-  }
   tags    = []
   ttl     = 1
   type    = "AAAA"
