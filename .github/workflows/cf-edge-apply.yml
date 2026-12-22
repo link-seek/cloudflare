@@ -1,0 +1,63 @@
+name: cf-edge-apply
+
+# Declarative WAF / rate-limit reconciliation for edge/*.json.
+# dry-run is the default; apply needs confirm=yes and mints a 2h child token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      state_file:
+        description: "edge declaration file"
+        required: false
+        default: edge/cloudflare/linkseek-edge.json
+      zone_override:
+        description: "optional zone override"
+        required: false
+        default: ""
+      dry_run:
+        description: "true=plan only; false=apply"
+        required: false
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+      confirm:
+        description: "apply (dry_run=false) 必须输入 yes"
+        required: false
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cf-edge-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_PARENT_TOKEN: ${{ secrets.CF_PARENT_TOKEN }}
+      STATE_FILE: ${{ inputs.state_file }}
+      ZONE_OVERRIDE: ${{ inputs.zone_override }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: confirm apply
+        if: inputs.dry_run == 'false'
+        run: |
+          [ "${{ inputs.confirm }}" = "yes" ] || { echo "拒绝：apply 需要 confirm=yes"; exit 1; }
+      - name: Mint child token
+        run: |
+          set -euo pipefail
+          OUT="$(CF_PERM_GROUPS="zone read,zone waf read,zone waf write,zone settings read,zone settings write,dns read" \
+            CF_ZONE_NAME="$(grep -o '"zone": *"[^"]*"' "$STATE_FILE" | head -n1 | cut -d'"' -f4)" \
+            CF_TOKEN_NAME="cf-edge-${GITHUB_RUN_ID}" \
+            CF_TOKEN_TTL_HOURS=2 \
+            python3 scripts/cf-mint.py)"
+          TOKEN="$(printf '%s\n' "$OUT" | grep '^CF_MINTED_VALUE=' | tail -n1 | cut -d= -f2-)"
+          [ -n "$TOKEN" ] || { echo "FAIL: minted token empty"; printf '%s\n' "$OUT" | tail -20; exit 1; }
+          echo "::add-mask::$TOKEN"
+          echo "CF_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - name: Reconcile edge
+        run: python3 scripts/cf-edge-apply.py
