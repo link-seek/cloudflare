@@ -1,0 +1,77 @@
+name: iac-cloudflare
+
+# DNS/Access/WAF Terraform: plan is read-only; apply needs confirm=yes.
+# State is reused from the archived infra repo (same OBS key), so plan must be 0 diff after migration.
+
+on:
+  pull_request:
+    paths: [terraform/**, .github/workflows/iac-cloudflare.yml]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan=read-only; apply=apply saved plan"
+        required: true
+        default: plan
+        type: choice
+        options: [plan, apply]
+      confirm:
+        description: "apply 必须输入 yes"
+        required: false
+        default: "no"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: iac-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request' || inputs.mode == 'plan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.PROD_HCLOUD_AK }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_HCLOUD_SK }}
+      TF_VAR_cloudflare_api_token: ${{ secrets.CF_PARENT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: v1.17.3
+          terraform_wrapper: false
+      - name: init
+        working-directory: terraform/cloudflare
+        run: terraform init -input=false
+      - name: plan
+        working-directory: terraform/cloudflare
+        run: terraform plan -input=false -no-color
+
+  apply:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'apply'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.PROD_HCLOUD_AK }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_HCLOUD_SK }}
+      TF_VAR_cloudflare_api_token: ${{ secrets.CF_PARENT_TOKEN }}
+    steps:
+      - name: confirm
+        run: |
+          [ "${{ inputs.confirm }}" = "yes" ] || { echo "拒绝：apply 需要 confirm=yes"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: v1.17.3
+          terraform_wrapper: false
+      - name: init
+        working-directory: terraform/cloudflare
+        run: terraform init -input=false
+      - name: plan saved
+        working-directory: terraform/cloudflare
+        run: terraform plan -input=false -out=tfplan
+      - name: apply
+        working-directory: terraform/cloudflare
+        run: terraform apply -auto-approve -input=false tfplan
