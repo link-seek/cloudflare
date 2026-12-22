@@ -35,6 +35,8 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.PROD_HCLOUD_AK }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_HCLOUD_SK }}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
       TF_VAR_cloudflare_api_token: ${{ secrets.CF_PARENT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +58,8 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.PROD_HCLOUD_AK }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_HCLOUD_SK }}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
       TF_VAR_cloudflare_api_token: ${{ secrets.CF_PARENT_TOKEN }}
     steps:
       - name: confirm
