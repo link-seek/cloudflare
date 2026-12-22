@@ -1,0 +1,32 @@
+name: cf-inventory
+
+# Read-only Cloudflare inventory. Uploads inventory/live.json + summary.md as an artifact.
+# No writes, no apply. Used to prove coverage before importing into Terraform.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/cf-inventory.py
+      - .github/workflows/cf-inventory.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_PARENT_TOKEN: ${{ secrets.CF_PARENT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect inventory
+        run: python3 scripts/cf-inventory.py
+      - name: Upload inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-inventory
+          path: inventory/
+          if-no-files-found: error
