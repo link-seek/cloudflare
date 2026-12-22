@@ -79,20 +79,12 @@ def main():
             continue
         zone = data["result"][0]
         zid = zone["id"]
-        items = list(get_all(f"/zones/{zid}/dns_records"))
-        records, rerr = items, None
-        if rerr:
-            report["errors"].append({"zone": zname, "endpoint": "dns", "error": rerr})
-        else:
-            for r in records:
-                r["_zone"] = zname
-                all_dns.append(r)
-        routes, rerr = list(get_all(f"/zones/{zid}/workers/routes"))
-        if rerr:
-            report["errors"].append({"zone": zname, "endpoint": "workers_routes", "error": rerr})
-        rulesets, rerr = list(get_all(f"/zones/{zid}/rulesets"))
-        if rerr:
-            report["errors"].append({"zone": zname, "endpoint": "rulesets", "error": rerr})
+        records = list(get_all(f"/zones/{zid}/dns_records"))
+        for r in records:
+            r["_zone"] = zname
+            all_dns.append(r)
+        routes = list(get_all(f"/zones/{zid}/workers/routes"))
+        rulesets = list(get_all(f"/zones/{zid}/rulesets"))
         report["zones"][zname] = {
             "id": zid,
             "dns": records,
