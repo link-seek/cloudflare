@@ -1,13 +1,14 @@
 # cloudflare
 
-Cloudflare 边缘状态**唯一真源**。这里只放账户/区域级声明，不放应用部署。
+Cloudflare 边缘状态唯一真源。这里只放账户/区域级声明，不放应用部署。
 
 ## 范围
 
 - DNS 记录（`terraform/dns.tf`，全部 zone）
-- Access application / policy / IdP（`terraform/access.tf` 或 `scripts/cf-access-apply.py`）
-- WAF / rulesets / rate limits（`edge/*.json` + `scripts/cf-edge-apply.py`）
+- Access application / policy / IdP（`access/desired.json` + `cf-access-apply`）
 - 域名与证书清单
+
+**WAF 不在本仓管理**：使用 Cloudflare 平台默认托管规则，不声明自定义 WAF / rate limit / bot fight。若将来需要，另立 ADR 再加，避免“为了纳管而纳管”。
 
 不在这里：Workers/Pages 业务代码、K8s 应用 Deployment/Service、应用 Secret。
 
@@ -19,15 +20,17 @@ Cloudflare 边缘状态**唯一真源**。这里只放账户/区域级声明，�
 
 ## 变更流程
 
-1. 改声明（Terraform / edge JSON）；
-2. PR：只读 `plan` / `dry-run`；
+1. 改声明（Terraform / access desired）；
+2. PR：只读 `plan` / `check`；
 3. 人工确认；
 4. `workflow_dispatch` 以 `mode=apply` + `confirm=yes` 执行；
-5. 事后 `drift-check` 必须无差异。
+5. 事后 `iac-cloudflare` / `cf-access-check` 必须无差异。
 
 禁止 dashboard 手改；紧急改动必须当天补 PR。
 
 ## 迁移历史
 
-- 2026-12：从 `link-seek/infra`（已 archived）迁出 DNS/WAF/Access 职责。
-- 2026-12：`cognee.linkseek.net.cn` Access + DNS 在此声明。
+- 2026-12：从 `link-seek/infra`（已 archived）迁出 DNS/Access 职责。
+- 2026-12：DNS 49 条全量 import，`terraform plan` 0 差异。
+- 2026-12：Access 5 apps / 2 IdPs 写入 `access/desired.json`，coverage gate 通过。
+- 2026-12：删除未使用的 WAF 管理；Cloudflare 默认托管规则保持不动。
