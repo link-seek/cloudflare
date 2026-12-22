@@ -75,11 +75,11 @@ def main():
         print("FAIL: CF_ACCESS_MODE must be plan|apply")
         return 1
     desired = json.load(open(DESIRED))
-    data, err = call("GET", "/zones?name=" + urllib.parse.quote("linkseek.net.cn"))
-    if err or not (data or {}).get("result"):
-        print("FAIL: cannot read zone:", err)
+    st, zones = call("GET", "/zones?name=" + urllib.parse.quote("linkseek.net.cn"))
+    if not ok(st, zones) or not (zones or {}).get("result"):
+        print("FAIL: cannot read zone", st, zones)
         return 1
-    account_id = (data["result"][0].get("account") or {}).get("id")
+    account_id = (zones["result"][0].get("account") or {}).get("id")
 
     st, apps = call("GET", f"/accounts/{account_id}/access/apps")
     if not ok(st, apps):
