@@ -1,0 +1,42 @@
+name: cf-waf-inventory
+
+# Read-only WAF/ruleset inventory. Mints a 2h child token with zone WAF read
+# from CF_PARENT_TOKEN; uploads inventory/waf.json. No writes.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/cf-waf-inventory.py, .github/workflows/cf-waf-inventory.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_PARENT_TOKEN: ${{ secrets.CF_PARENT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mint child token
+        run: |
+          set -euo pipefail
+          OUT="$(CF_PERM_GROUPS="zone read,zone waf read" \
+            CF_ZONE_NAME=linkseek.net.cn \
+            CF_TOKEN_NAME="cf-waf-inventory-${GITHUB_RUN_ID}" \
+            CF_TOKEN_TTL_HOURS=2 \
+            python3 scripts/cf-mint.py)"
+          TOKEN="$(printf '%s\n' "$OUT" | grep '^CF_MINTED_VALUE=' | tail -n1 | cut -d= -f2-)"
+          [ -n "$TOKEN" ] || { echo "FAIL: minted token empty"; printf '%s\n' "$OUT" | tail -20; exit 1; }
+          echo "::add-mask::$TOKEN"
+          echo "CF_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - name: Collect WAF inventory
+        run: python3 scripts/cf-waf-inventory.py
+      - name: Upload inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-waf-inventory
+          path: inventory/waf.json
+          if-no-files-found: error
