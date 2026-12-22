@@ -1,0 +1,45 @@
+name: cf-access-apply
+
+# Apply access/desired.json. plan is read-only; apply needs confirm=yes.
+# Existing policy/type/IdP drift fails closed (change desired shape via PR).
+# Undeclared apps are reported; deleted only when CF_ACCESS_PRUNE=true.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan=read-only; apply=create missing apps / prune undeclared"
+        required: true
+        default: plan
+        type: choice
+        options: [plan, apply]
+      confirm:
+        description: "apply 必须输入 yes"
+        required: false
+        default: "no"
+      prune:
+        description: "apply 时删除未声明的 Access app（true/false）"
+        required: false
+        default: "false"
+permissions:
+  contents: read
+
+concurrency:
+  group: cf-access-apply
+  cancel-in-progress: false
+
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_PARENT_TOKEN: ${{ secrets.CF_PARENT_TOKEN }}
+      CF_ACCESS_MODE: ${{ inputs.mode }}
+      CF_ACCESS_PRUNE: ${{ inputs.prune }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: confirm
+        if: inputs.mode == 'apply'
+        run: |
+          [ "${{ inputs.confirm }}" = "yes" ] || { echo "拒绝：apply 需要 confirm=yes"; exit 1; }
+      - run: python3 scripts/cf-access-apply.py
