@@ -1,0 +1,143 @@
+{
+  "apps": [
+    {
+      "allowed_idps": [
+        "fefa667f-69e8-4b81-9970-e140813cab27"
+      ],
+      "domain": "cognee.linkseek.net.cn",
+      "name": "Cognee UI",
+      "policies": [
+        {
+          "decision": "allow",
+          "include": [
+            {
+              "email": {
+                "email": "122306789@163.com"
+              }
+            }
+          ],
+          "name": "Cognee UI admins"
+        }
+      ],
+      "session_duration": "8h",
+      "type": "self_hosted"
+    },
+    {
+      "allowed_idps": [],
+      "domain": "pi.linkseek.net.cn",
+      "name": "Pi Agent",
+      "policies": [
+        {
+          "decision": "allow",
+          "include": [
+            {
+              "email": {
+                "email": "122306789@qq.com"
+              }
+            },
+            {
+              "email": {
+                "email": "xieyucheng@outlook.com"
+              }
+            }
+          ],
+          "name": "pi-agent-allowed-emails"
+        }
+      ],
+      "session_duration": "24h",
+      "type": "self_hosted"
+    },
+    {
+      "allowed_idps": [],
+      "domain": "pi-gateway.delicate-dawn-probe.workers.dev",
+      "name": "Cloudflare OS pi-gateway",
+      "policies": [
+        {
+          "decision": "allow",
+          "include": [
+            {
+              "email": {
+                "email": "Xieyucheng@outlook.com"
+              }
+            }
+          ],
+          "name": "Cloudflare OS admins"
+        }
+      ],
+      "session_duration": "24h",
+      "type": "self_hosted"
+    },
+    {
+      "allowed_idps": [],
+      "domain": "delicate-dawn-3f9e.cloudflareaccess.com/warp",
+      "name": "Warp Login App",
+      "policies": [
+        {
+          "decision": "non_identity",
+          "include": [
+            {
+              "service_token": {
+                "token_id": "d84d923c-7fbd-47e9-8c44-402145828603"
+              }
+            },
+            {
+              "service_token": {
+                "token_id": "2e1100c5-841f-4306-8067-503adadab409"
+              }
+            },
+            {
+              "service_token": {
+                "token_id": "e3ee1cbf-85fe-45d9-a999-1269135718b9"
+              }
+            },
+            {
+              "service_token": {
+                "token_id": "661c9f19-8700-47d0-9404-25b993fca584"
+              }
+            }
+          ],
+          "name": "enroll-ecs21-service-token"
+        }
+      ],
+      "session_duration": "24h",
+      "type": "warp"
+    },
+    {
+      "allowed_idps": [],
+      "domain": "ssh-21-test.linkseek.net.cn",
+      "name": "ssh-21-test",
+      "policies": [
+        {
+          "decision": "allow",
+          "include": [
+            {
+              "email": {
+                "email": "xieyucheng@outlook.com"
+              }
+            },
+            {
+              "service_token": {
+                "token_id": "723e5ec2-8de5-48e3-aa80-d1b63c71797d"
+              }
+            }
+          ],
+          "name": "allow-owner"
+        }
+      ],
+      "session_duration": "24h",
+      "type": "ssh"
+    }
+  ],
+  "identity_providers": [
+    {
+      "id": "e3ac7eee-0369-4cb2-b5d4-01511b95bc3f",
+      "name": "",
+      "type": "cloudflare"
+    },
+    {
+      "id": "fefa667f-69e8-4b81-9970-e140813cab27",
+      "name": "One-time PIN",
+      "type": "onetimepin"
+    }
+  ]
+}
