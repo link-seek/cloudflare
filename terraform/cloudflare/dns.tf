@@ -116,7 +116,35 @@ resource "cloudflare_dns_record" "policy_linkseek_net_cn_aaaa" {
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
 
+resource "cloudflare_dns_record" "linkseek_net_cn_3" {
+  comment                 = "od:cfp:cdb2adbfcc7e:a3dde0f286e5"
+  content                 = "od-project-11f47c98-eb6.pages.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "3003.linkseek.net.cn"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
+}
 
+resource "cloudflare_dns_record" "linkseek_net_cn_4" {
+  comment                 = "od:cfp:cdcd0750f421:6558869227a3"
+  content                 = "od-benchmark-e3b7805b-292.pages.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "benchmark.linkseek.net.cn"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
+}
 
 resource "cloudflare_dns_record" "linkseek_net_cn_5" {
   content                 = "cfos-demo.pages.dev"
@@ -147,6 +175,20 @@ resource "cloudflare_dns_record" "linkseek_net_cn_6" {
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
 
+resource "cloudflare_dns_record" "linkseek_net_cn_7" {
+  comment                 = "od:cfp:d8db0b3ce8a8:2d22276d1ebe"
+  content                 = "od-new-generation-default-scenario-4addeba9-261.pages.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "design.linkseek.net.cn"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
+}
 
 resource "cloudflare_dns_record" "docker_linkseek_net_cn_cname" {
   content                 = "cf-docker-proxy.delicate-dawn-probe.workers.dev"
@@ -218,6 +260,20 @@ resource "cloudflare_dns_record" "gh_linkseek_net_cn_cname" {
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
 
+resource "cloudflare_dns_record" "linkseek_net_cn_13" {
+  comment                 = "pilot worker route #706"
+  content                 = "pilot-consumer.workers.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "pilot-api.linkseek.net.cn"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
+}
 
 resource "cloudflare_dns_record" "linkseek_net_cn_14" {
   comment                 = "pilot frontend #706"
@@ -448,7 +504,35 @@ resource "cloudflare_dns_record" "xieyucheng_top_7" {
   zone_id = "f46e66f694af4a9e8f8830d0673822b9"
 }
 
+resource "cloudflare_dns_record" "xieyucheng_top_8" {
+  comment                 = "od:cfp:cdcd0750f421:6558869227a3"
+  content                 = "od-benchmark-e3b7805b-292.pages.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "benchmark.xieyucheng.top"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "f46e66f694af4a9e8f8830d0673822b9"
+}
 
+resource "cloudflare_dns_record" "xieyucheng_top_9" {
+  comment                 = "od:cfp:976964260fd8:4a042f516a69"
+  content                 = "od-cloudflare-homelab-5a70bf1d-ba6.pages.dev"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "cf-tunnel.xieyucheng.top"
+  priority                = null
+  private_routing         = null
+  proxied                 = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = "f46e66f694af4a9e8f8830d0673822b9"
+}
 
 resource "cloudflare_dns_record" "xieyucheng_top_10" {
   comment                 = "od:cfp:611b413a2c59:002ea842e9ec"
