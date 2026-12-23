@@ -204,60 +204,6 @@
         "type": "warp",
         "uid": "4804128f-3739-484a-939c-d6968dc963fd",
         "updated_at": "2026-09-21T07:44:27Z"
-      },
-      {
-        "allowed_idps": [],
-        "app_launcher_visible": true,
-        "aud": "4ef7a6251a4cc15e32492a885b9a0f03a9da8e0d833d4308e9b2a7d5017eb050",
-        "auto_redirect_to_identity": false,
-        "created_at": "2026-09-21T07:02:50Z",
-        "destinations": [
-          {
-            "type": "public",
-            "uri": "ssh-21-test.linkseek.net.cn"
-          }
-        ],
-        "domain": "ssh-21-test.linkseek.net.cn",
-        "eager_redirect_cookie_setting": true,
-        "enable_binding_cookie": false,
-        "http_only_cookie_attribute": true,
-        "id": "8c2efd0a-0b92-4e01-bc38-2f5e7ca0fb72",
-        "name": "ssh-21-test",
-        "options_preflight_bypass": false,
-        "policies": [
-          {
-            "created_at": "2026-09-21T07:09:43Z",
-            "decision": "allow",
-            "exclude": [],
-            "id": "e5698082-14d9-48c9-8130-bd45af249032",
-            "include": [
-              {
-                "email": {
-                  "email": "xieyucheng@outlook.com"
-                }
-              },
-              {
-                "service_token": {
-                  "token_id": "723e5ec2-8de5-48e3-aa80-d1b63c71797d"
-                }
-              }
-            ],
-            "name": "allow-owner",
-            "precedence": 1,
-            "require": [],
-            "reusable": false,
-            "uid": "e5698082-14d9-48c9-8130-bd45af249032",
-            "updated_at": "2026-09-21T10:27:32Z"
-          }
-        ],
-        "self_hosted_domains": [
-          "ssh-21-test.linkseek.net.cn"
-        ],
-        "session_duration": "24h",
-        "tags": [],
-        "type": "ssh",
-        "uid": "8c2efd0a-0b92-4e01-bc38-2f5e7ca0fb72",
-        "updated_at": "2026-09-21T07:02:50Z"
       }
     ],
     "id": "47ce24ced58f17c9fb15351adcbe67d4",
@@ -3161,24 +3107,6 @@
     },
     {
       "_zone": "linkseek.net.cn",
-      "comment": null,
-      "content": "fc0b47fa-3339-4985-a2ba-d85574e34ace.cfargotunnel.com",
-      "created_on": "2026-09-21T06:37:12.078452Z",
-      "id": "f3683079417171e1b9f7c7429224cd63",
-      "meta": {},
-      "modified_on": "2026-09-21T06:40:35.37458Z",
-      "name": "ssh-21-test.linkseek.net.cn",
-      "proxiable": true,
-      "proxied": true,
-      "settings": {
-        "flatten_cname": false
-      },
-      "tags": [],
-      "ttl": 1,
-      "type": "CNAME"
-    },
-    {
-      "_zone": "linkseek.net.cn",
       "comment": "od:cfp:b010f58f5a45:e736500335f3",
       "comment_modified_on": "2026-10-20T03:56:32.932378Z",
       "content": "od-project-5377d351-fe5.pages.dev",
@@ -3682,7 +3610,7 @@
     }
   ],
   "errors": [],
-  "generated_at": "2026-12-23T01:40:47.899076+00:00",
+  "generated_at": "2026-12-23T02:09:41.169971+00:00",
   "zones": {
     "linkseek.net.cn": {
       "dns": [
@@ -4031,24 +3959,6 @@
           "meta": {},
           "modified_on": "2026-09-19T06:31:08.138374Z",
           "name": "pilot.linkseek.net.cn",
-          "proxiable": true,
-          "proxied": true,
-          "settings": {
-            "flatten_cname": false
-          },
-          "tags": [],
-          "ttl": 1,
-          "type": "CNAME"
-        },
-        {
-          "_zone": "linkseek.net.cn",
-          "comment": null,
-          "content": "fc0b47fa-3339-4985-a2ba-d85574e34ace.cfargotunnel.com",
-          "created_on": "2026-09-21T06:37:12.078452Z",
-          "id": "f3683079417171e1b9f7c7429224cd63",
-          "meta": {},
-          "modified_on": "2026-09-21T06:40:35.37458Z",
-          "name": "ssh-21-test.linkseek.net.cn",
           "proxiable": true,
           "proxied": true,
           "settings": {
