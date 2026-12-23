@@ -290,19 +290,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_14" {
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
 
-resource "cloudflare_dns_record" "linkseek_net_cn_15" {
-  content                 = "fc0b47fa-3339-4985-a2ba-d85574e34ace.cfargotunnel.com"
-  data                    = null
-  include_shadow_metadata = false
-  name                    = "ssh-21-test.linkseek.net.cn"
-  priority                = null
-  private_routing         = null
-  proxied                 = true
-  tags    = []
-  ttl     = 1
-  type    = "CNAME"
-  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
-}
 
 resource "cloudflare_dns_record" "linkseek_net_cn_16" {
   comment                 = "od:cfp:b010f58f5a45:e736500335f3"
