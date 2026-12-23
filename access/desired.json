@@ -1,38 +1,6 @@
 {
   "apps": [
     {
-      "allowed_idps": [
-        "fefa667f-69e8-4b81-9970-e140813cab27"
-      ],
-      "domain": "cognee.linkseek.net.cn",
-      "name": "Cognee UI",
-      "policies": [
-        {
-          "decision": "allow",
-          "include": [
-            {
-              "email": {
-                "email": "122306789@163.com"
-              }
-            },
-            {
-              "email": {
-                "email": "122306789@qq.com"
-              }
-            },
-            {
-              "email": {
-                "email": "Xieyucheng@outlook.com"
-              }
-            }
-          ],
-          "name": "Cognee UI admins"
-        }
-      ],
-      "session_duration": "8h",
-      "type": "self_hosted"
-    },
-    {
       "allowed_idps": [],
       "domain": "pi.linkseek.net.cn",
       "name": "Pi Agent",
