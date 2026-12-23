@@ -43,7 +43,7 @@ def call(method, path, body=None):
 
 
 def ok(st, r):
-    return st in (200, 201, 204) and isinstance(r, dict) and r.get("success", True)
+    return st in (200, 201, 202, 204) and isinstance(r, dict) and r.get("success", True)
 
 
 def canon_policy(p):
