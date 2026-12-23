@@ -1,6 +1,6 @@
 # Cloudflare inventory
 
-Generated: 2026-12-23T01:40:47.899076+00:00
+Generated: 2026-12-23T02:09:41.169971+00:00
 
 ## DNS
 
@@ -8,7 +8,7 @@ Generated: 2026-12-23T01:40:47.899076+00:00
 |---|---:|---:|
 | linkseek.net.cn | A | 7 |
 | linkseek.net.cn | AAAA | 4 |
-| linkseek.net.cn | CNAME | 14 |
+| linkseek.net.cn | CNAME | 13 |
 | xieyucheng.top | A | 8 |
 | xieyucheng.top | AAAA | 3 |
 | xieyucheng.top | CNAME | 9 |
@@ -18,7 +18,7 @@ Generated: 2026-12-23T01:40:47.899076+00:00
 
 ## Access
 
-- applications: 5
+- applications: 4
 - identity providers: 2
 
 ## Workers / Pages
