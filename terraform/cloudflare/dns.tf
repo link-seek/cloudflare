@@ -8,7 +8,7 @@ resource "cloudflare_dns_record" "cognee_linkseek_net_cn_a" {
   name                    = "cognee.linkseek.net.cn"
   priority                = null
   private_routing         = null
-  proxied                 = false
+  proxied                 = true
   tags    = []
   ttl     = 1
   type    = "A"
