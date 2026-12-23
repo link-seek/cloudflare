@@ -101,31 +101,6 @@
       ],
       "session_duration": "24h",
       "type": "warp"
-    },
-    {
-      "allowed_idps": [],
-      "domain": "ssh-21-test.linkseek.net.cn",
-      "name": "ssh-21-test",
-      "policies": [
-        {
-          "decision": "allow",
-          "include": [
-            {
-              "email": {
-                "email": "xieyucheng@outlook.com"
-              }
-            },
-            {
-              "service_token": {
-                "token_id": "723e5ec2-8de5-48e3-aa80-d1b63c71797d"
-              }
-            }
-          ],
-          "name": "allow-owner"
-        }
-      ],
-      "session_duration": "24h",
-      "type": "ssh"
     }
   ],
   "identity_providers": [
