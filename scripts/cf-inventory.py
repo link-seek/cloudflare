@@ -107,11 +107,21 @@ def main():
     if err:
         report["errors"].append({"endpoint": "identity_providers", "error": err})
 
-    # Pages projects (no secrets; names/domains only).
-    pages, err = call("GET", f"/accounts/{account_id}/pages/projects")
-    report["account"]["pages_projects"] = (pages or {}).get("result") or []
-    if err:
-        report["errors"].append({"endpoint": "pages_projects", "error": err})
+    # Pages projects (paginate: default page size is 10, total may be >10).
+    pages_all = []
+    page = 1
+    while True:
+        pages, err = call("GET", f"/accounts/{account_id}/pages/projects?page={page}")
+        if err:
+            report["errors"].append({"endpoint": f"pages_projects?page={page}", "error": err})
+            break
+        batch = (pages or {}).get("result") or []
+        pages_all.extend(batch)
+        info = (pages or {}).get("result_info") or {}
+        if page >= (info.get("total_pages") or 1) or not batch:
+            break
+        page += 1
+    report["account"]["pages_projects"] = pages_all
 
     report["dns"] = all_dns
     from datetime import datetime, timezone
