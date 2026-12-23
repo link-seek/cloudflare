@@ -67,6 +67,37 @@ def app_body(w):
     }
 
 
+
+def sync_policies(account_id, app_id, want):
+    """Update/create/delete policies for one app to match want. Returns error string or None."""
+    st, pol = call("GET", f"/accounts/{account_id}/access/apps/{app_id}/policies")
+    if not ok(st, pol):
+        return f"list policies {st} {pol}"
+    live = pol.get("result") or []
+    live_by_name = {p.get("name"): p for p in live}
+    want_by_name = {p.get("name"): p for p in (want.get("policies") or [])}
+    for name, wp in want_by_name.items():
+        body = {
+            "name": wp.get("name"),
+            "decision": wp.get("decision", "allow"),
+            "include": wp.get("include") or [],
+            "exclude": wp.get("exclude") or [],
+            "require": wp.get("require") or [],
+        }
+        got = live_by_name.get(name)
+        if got:
+            st, r = call("PUT", f"/accounts/{account_id}/access/apps/{app_id}/policies/{got['id']}", body)
+        else:
+            st, r = call("POST", f"/accounts/{account_id}/access/apps/{app_id}/policies", body)
+        if not ok(st, r):
+            return f"write policy {name}: {st} {r}"
+    for name, got in live_by_name.items():
+        if name not in want_by_name:
+            st, r = call("DELETE", f"/accounts/{account_id}/access/apps/{app_id}/policies/{got['id']}")
+            if not ok(st, r):
+                return f"delete policy {name}: {st} {r}"
+    return None
+
 def main():
     if not TOKEN:
         print("FAIL: CF_PARENT_TOKEN empty")
@@ -135,8 +166,15 @@ def main():
                 print("FAIL: create", w["domain"], st, r)
                 return 1
             print("created:", w["domain"])
+        elif kind == "policy-mismatch":
+            got = live_by_domain[str(w["domain"]).lower()]
+            err = sync_policies(account_id, got["id"], w)
+            if err:
+                print("FAIL:", err)
+                return 1
+            print("updated policies:", w["domain"])
         else:
-            print("FAIL: unsupported automatic update for", kind, w["domain"], "— update manually via PR/desired shape")
+            print("FAIL: unsupported automatic update for", kind, w["domain"])
             return 1
     if extras:
         if not PRUNE:
