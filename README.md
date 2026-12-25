@@ -18,7 +18,7 @@ Cloudflare 边缘状态唯一真源。这里只放账户/区域级声明，不�
 - **K8s / Traefik 源站默认灰云**（`proxied=false`）：少一跳、保留真实客户端 IP、SSE/WebSocket 更稳、证书链路简单。
 - **橙云只用于**：Cloudflare Access/SSO、Pages/Workers、隐藏源站/抗 DDoS、根域/www 重定向占位。
 - 每条橙云记录必须在 `dns.tf` 注释原因；新增橙云需在 PR 说明。
-- `cognee.linkseek.net.cn` 是 Access 例外；如果延迟不可接受，可改灰云 + 应用自身登录，放弃 Access 外层。
+- `cognee.linkseek.net.cn` 已于 2026-12-25 改灰云：Access 已撤除，登录由 Cognee UI 自身承担；橙云经 LAX 绕行导致页面 1–25s，灰云直连源站 ~0.3s。
 
 ## 密钥
 
@@ -42,3 +42,4 @@ Cloudflare 边缘状态唯一真源。这里只放账户/区域级声明，不�
 - 2026-12：DNS 49 条全量 import，`terraform plan` 0 差异。
 - 2026-12：Access 5 apps / 2 IdPs 写入 `access/desired.json`，coverage gate 通过。
 - 2026-12：删除未使用的 WAF 管理；Cloudflare 默认托管规则保持不动。
+- 2026-12-25：`cognee.linkseek.net.cn` 由橙云改灰云（Access 撤除、延迟优先）。
