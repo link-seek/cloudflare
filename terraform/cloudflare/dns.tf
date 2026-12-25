@@ -1,16 +1,16 @@
 # Cloudflare DNS —— 全量声明源（generated from live inventory 2026-12-22）。
 
 resource "cloudflare_dns_record" "cognee_linkseek_net_cn_a" {
-  comment                 = "cognee-ui access entry (cloudflare-os)"
+  comment                 = "cognee-ui (traefik ali-sz; grey cloud for latency)"
   content                 = "120.77.76.20"
   data                    = null
   include_shadow_metadata = false
   name                    = "cognee.linkseek.net.cn"
   priority                = null
   private_routing         = null
-  proxied                 = true
+  proxied                 = false
   tags    = []
-  ttl     = 1
+  ttl     = 600
   type    = "A"
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
