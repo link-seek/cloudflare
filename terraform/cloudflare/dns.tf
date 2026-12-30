@@ -363,6 +363,21 @@ resource "cloudflare_dns_record" "boss_test_xieyucheng_top_a" {
   zone_id = "f46e66f694af4a9e8f8830d0673822b9"
 }
 
+resource "cloudflare_dns_record" "dsh_xieyucheng_top_a" {
+  comment                 = "DSH trial (link-seek/dsh)"
+  content                 = "120.77.76.20"
+  data                    = null
+  include_shadow_metadata = false
+  name                    = "dsh.xieyucheng.top"
+  priority                = null
+  private_routing         = null
+  proxied                 = false
+  tags    = []
+  ttl     = 300
+  type    = "A"
+  zone_id = "f46e66f694af4a9e8f8830d0673822b9"
+}
+
 resource "cloudflare_dns_record" "xieyucheng_top_0" {
   content                 = "120.77.76.20"
   data                    = null
