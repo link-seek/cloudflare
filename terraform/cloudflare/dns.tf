@@ -58,36 +58,6 @@ resource "cloudflare_dns_record" "linkseek_net_cn_1" {
   zone_id = "4cdd8779bc924de8f682abf0a765f51c"
 }
 
-resource "cloudflare_dns_record" "linkseek_net_cn_19" {
-  comment                 = "omnara self-hosted (infra #926 machines pool; docker-images #358)"
-  content                 = "120.77.76.20"
-  data                    = null
-  include_shadow_metadata = false
-  name                    = "omnara.linkseek.net.cn"
-  priority                = null
-  private_routing         = null
-  proxied                 = false
-  tags    = []
-  ttl     = 600
-  type    = "A"
-  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
-}
-
-resource "cloudflare_dns_record" "linkseek_net_cn_20" {
-  comment                 = "omnara s3 via traefik le-prod (docker-images #360)"
-  content                 = "120.77.76.20"
-  data                    = null
-  include_shadow_metadata = false
-  name                    = "omnara-s3.linkseek.net.cn"
-  priority                = null
-  private_routing         = null
-  proxied                 = false
-  tags    = []
-  ttl     = 600
-  type    = "A"
-  zone_id = "4cdd8779bc924de8f682abf0a765f51c"
-}
-
 resource "cloudflare_dns_record" "linkseek_net_cn_2" {
   content                 = "192.0.2.1"
   data                    = null
